@@ -5,9 +5,17 @@ on:
       - main
     tags:
       - 'v*'
+    paths:
+      - "module/src/jni/**"
+      - "cpplint.cfg"
+      - ".github/workflows/lint.yml"
   pull_request:
     branches:
       - main
+    paths:
+      - "module/src/jni/**"
+      - "cpplint.cfg"
+      - ".github/workflows/lint.yml"
 
 permissions:
   contents: read
