@@ -1,7 +1,7 @@
 {
-    "version": "17.25.0",
+    "version": "17.32.1",
     "sha256": {
-        "arm": "0f36c68d0f9e74ab8d7ead897c0794f5f7257caea83f6edd35ab1065b2e0e47e",
-        "arm64": "a9551917a788ba9d0fb85702ea191050899c31e2f6b2a564240d7204a63a7231"
+        "arm": "88eedd69a5a61ab7d52421b97a52ef7ed0c66d6b407abb37e557d6fb912c0f57",
+        "arm64": "1cb1cfea314ffc8c3f615952e00cc0da55090be87ed6f272935dce4b3dcbb3c9"
     }
 }
