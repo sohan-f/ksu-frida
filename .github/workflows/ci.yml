@@ -55,10 +55,15 @@ jobs:
       - name: Install cargo-ndk
         run: cargo install cargo-ndk --version 4.1.2 --locked
 
+      - name: Install Android NDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: "ndk;30.0.16248370"
+
       - name: Build
         run: |
           chmod +x ./gradlew
-          ./gradlew :module:assembleRelease
+          ./gradlew :module:assembleRelease -PndkVersion=30.0.16248370
 
       - name: Get Module Info
         id: module-version

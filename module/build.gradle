@@ -8,7 +8,7 @@ import java.security.MessageDigest
 apply plugin: 'com.android.library'
 apply from: file(rootProject.file('module.gradle'))
 
-def nativeNdkVersion = "31.0.16996043"
+def nativeNdkVersion = providers.gradleProperty("ndkVersion").orElse("31.0.16996043").get()
 def rustPlatformLevel = "31"
 
 dependencies {

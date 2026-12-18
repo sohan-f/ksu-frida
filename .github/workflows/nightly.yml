@@ -79,10 +79,15 @@ jobs:
           echo "date=${DATE}" >> "$GITHUB_OUTPUT"
           echo "sha=${SHORT_SHA}" >> "$GITHUB_OUTPUT"
 
+      - name: Install Android NDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: "ndk;30.0.16248370"
+
       - name: Build
         run: |
           chmod +x ./gradlew
-          ./gradlew :module:assembleRelease
+          ./gradlew :module:assembleRelease -PndkVersion=30.0.16248370
 
       - name: Create nightly ZIP
         run: |
