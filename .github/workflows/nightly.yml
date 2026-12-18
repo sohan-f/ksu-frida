@@ -1,4 +1,4 @@
-name: Nightly release
+name: Nightly
 
 # Rolling prerelease from main. Manual install only: update.json stays on
 # the stable channel, so stable users are never offered nightly builds.

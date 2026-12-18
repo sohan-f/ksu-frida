@@ -1,4 +1,4 @@
-name: Rust checks
+name: Rust
 
 on:
   push:
@@ -26,7 +26,7 @@ concurrency:
 
 jobs:
   rust-checks:
-    name: Rust checks
+    name: Rust fmt, clippy and test
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -51,7 +51,7 @@ jobs:
           cargo test
 
   miri:
-    name: Miri (nightly)
+    name: Rust Miri (nightly)
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -74,7 +74,7 @@ jobs:
           MIRIFLAGS="-Zmiri-disable-isolation" cargo miri test
 
   ub-checks:
-    name: UB checks (nightly)
+    name: Rust UB checks (nightly)
     runs-on: ubuntu-latest
     timeout-minutes: 30
 

@@ -1,4 +1,4 @@
-name: lint
+name: Lint
 on:
   push:
     branches:
@@ -26,6 +26,7 @@ concurrency:
 
 jobs:
   lint:
+    name: C++ cpplint
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
