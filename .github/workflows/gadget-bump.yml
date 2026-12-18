@@ -18,6 +18,7 @@ jobs:
   propose:
     name: Propose gadget pins update
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: write
       pull-requests: write
@@ -149,7 +150,7 @@ jobs:
         if: steps.check.outputs.bump == 'true'
         uses: peter-evans/create-pull-request@v8
         with:
-          token: ${{ secrets.PAT_PUSH_TOKEN }}
+          token: ${{ github.token }}
           commit-message: "build: adopt gadget ${{ steps.check.outputs.version }} pins"
           branch: gadget-bump-${{ steps.check.outputs.version }}
           delete-branch: true
@@ -171,5 +172,6 @@ jobs:
             - `xz -t` integrity passed and each file carries a SONAME
 
             Reviewer: confirm the version is a genuine upstream Frida gadget
-            release before merging. Full CI (including the fail-closed gadget
-            fetch) runs on this PR.
+            release before merging. Approve the workflow run on this PR so
+            full CI (including the fail-closed gadget fetch) executes, then
+            review and merge.

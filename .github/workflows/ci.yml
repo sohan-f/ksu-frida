@@ -20,6 +20,7 @@ jobs:
   rust-checks:
     name: Rust checks
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - uses: actions/checkout@v7
@@ -44,6 +45,7 @@ jobs:
   miri:
     name: Miri (nightly)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - uses: actions/checkout@v7
@@ -66,6 +68,7 @@ jobs:
   ub-checks:
     name: UB checks (nightly)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - uses: actions/checkout@v7
@@ -86,6 +89,7 @@ jobs:
   build:
     name: Build Module
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     permissions:
       contents: write
 
@@ -93,7 +97,6 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-          persist-credentials: false
 
       - uses: actions/setup-java@v6
         with:
@@ -155,11 +158,11 @@ jobs:
 
       - name: Update update.json
         if: startsWith(github.ref, 'refs/tags/')
+        env:
+          VERSION: ${{ steps.module-version.outputs.version }}
+          VERSION_CODE: ${{ steps.module-version.outputs.versionCode }}
         run: |
           set -euo pipefail
-
-          VERSION=${{ steps.module-version.outputs.version }}
-          VERSION_CODE=${{ steps.module-version.outputs.versionCode }}
 
           printf '{\n    "version": "%s",\n    "versionCode": %s,\n    "zipUrl": "https://github.com/%s/releases/download/%s/KsuFrida-%s.zip",\n    "changelog": "https://raw.githubusercontent.com/%s/main/changelog.md"\n}\n' "$VERSION" "$VERSION_CODE" "$GITHUB_REPOSITORY" "$VERSION" "$VERSION" "$GITHUB_REPOSITORY" > update.json
 
@@ -170,5 +173,4 @@ jobs:
           git add update.json
           git commit -m "update update.json for ${VERSION}" || exit 0
 
-          git remote set-url origin "https://x-access-token:${{ secrets.PAT_PUSH_TOKEN }}@github.com/${{ github.repository }}.git"
           git push origin HEAD:main
